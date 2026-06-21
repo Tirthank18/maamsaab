@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
 import { Save, Loader, Phone, Type, MessageSquare, Lock } from 'lucide-react';
+import { useSettings } from '../../context/SettingsContext';
 
 export default function AdminSettings() {
+  const { setSettings: setGlobalSettings } = useSettings();
   const [settings, setSettings] = useState({
     whatsapp_number: '',
     whatsapp_number_secondary: '',
@@ -30,6 +32,7 @@ export default function AdminSettings() {
     setSaving(true);
     try {
       await api.put('/settings', settings);
+      setGlobalSettings(prev => ({ ...prev, ...settings }));
       toast.success('Settings saved!');
     } catch { toast.error('Save failed'); }
     finally { setSaving(false); }
@@ -40,6 +43,7 @@ export default function AdminSettings() {
       await api.post('/settings/seed');
       const res = await api.get('/settings');
       setSettings(s => ({ ...s, ...res.data.settings }));
+      setGlobalSettings(prev => ({ ...prev, ...res.data.settings }));
       toast.success('Default settings loaded!');
     } catch { toast.error('Failed'); }
   };

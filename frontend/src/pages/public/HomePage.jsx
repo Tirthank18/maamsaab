@@ -82,7 +82,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-charcoal/75 text-base md:text-lg leading-relaxed max-w-xl animate-fade-in-up delay-700 font-body">
-                Handpicked styles for every woman — from everyday comfort to special occasions. Shop our curated collection from Vasna, Ahmedabad.
+                {settings.hero_subtitle || "Handpicked styles for every woman — from everyday comfort to special occasions. Shop our curated collection from Vasna, Ahmedabad."}
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2 animate-fade-in-up delay-900">
