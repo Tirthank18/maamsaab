@@ -88,7 +88,7 @@ export default function ProductCard({ product }) {
             href={whatsappLink(product.name)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full py-2.5 text-xs font-semibold shadow-sm transition-colors duration-300"
+            className="flex items-center justify-center gap-1 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full py-2 text-[10px] sm:text-xs font-semibold shadow-sm transition-colors duration-300 whitespace-nowrap tracking-tight"
           >
             💬 Inquire on WhatsApp
           </a>
