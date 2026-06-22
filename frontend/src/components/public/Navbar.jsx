@@ -45,7 +45,7 @@ export default function Navbar() {
           {/* Left: SVG Logo & Wordmark */}
           <Link to="/" className="flex items-center gap-2 group z-50">
             <Logo className="w-9 h-9 text-burgundy transition-transform duration-500 group-hover:rotate-12" />
-            <span className="font-logo text-3xl text-burgundy leading-none tracking-wide group-hover:text-rose transition-colors pt-2 select-none">
+            <span className="font-logo text-2xl sm:text-3xl text-burgundy leading-none tracking-wide group-hover:text-rose transition-colors pt-2 select-none">
               MaamSaab
             </span>
           </Link>
@@ -85,9 +85,9 @@ export default function Navbar() {
                 type="text"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Search products..."
+                placeholder="Search..."
                 className={`transition-all duration-300 text-xs px-3 py-1.5 rounded-full border border-blush bg-cream/50 outline-none placeholder-gray-400 focus:border-burgundy focus:bg-white ${
-                  showSearchInput ? 'w-48 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
+                  showSearchInput ? 'w-32 sm:w-48 opacity-100 mr-2' : 'w-0 opacity-0 pointer-events-none'
                 }`}
               />
               <button 
@@ -124,7 +124,7 @@ export default function Navbar() {
               className="bg-transparent text-sm outline-none flex-1 placeholder-gray-400"
             />
           </form>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
             {[
               ['Home', '/'],
               ['Shop All', '/products'],
@@ -136,7 +136,7 @@ export default function Navbar() {
                 key={to} 
                 to={to} 
                 onClick={() => setOpen(false)} 
-                className="text-base font-semibold text-charcoal/80 hover:text-burgundy tracking-wide uppercase py-1 border-b border-blush/30"
+                className="text-base font-semibold text-charcoal/80 hover:text-burgundy tracking-wide uppercase py-2.5 border-b border-blush/30"
               >
                 {label}
               </Link>

@@ -76,13 +76,13 @@ export default function ProductsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="font-display text-3xl text-charcoal">{pageTitle}</h1>
+            <h1 className="font-display text-2xl md:text-3xl text-charcoal break-words">{pageTitle}</h1>
             <p className="text-charcoal/50 text-sm mt-1">{total} products</p>
           </div>
           <button onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 border border-blush/60 bg-white rounded-xl px-4 py-2.5 text-sm text-charcoal/80 hover:border-burgundy/50 transition-colors shadow-sm">
+            className="flex items-center justify-center gap-2 border border-blush/60 bg-white rounded-xl px-4 py-2.5 text-sm text-charcoal/80 hover:border-burgundy/50 transition-colors shadow-sm w-full sm:w-auto">
             <Filter className="w-4 h-4 text-burgundy" />
             Filters
             {activeFilterCount > 0 && <span className="bg-burgundy text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">{activeFilterCount}</span>}
@@ -90,23 +90,25 @@ export default function ProductsPage() {
         </div>
 
         {/* Search */}
-        <form onSubmit={handleSearch} className="flex gap-2 mb-8">
+        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2 mb-8">
           <div className="flex-1 relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal/40" />
             <input
               value={searchInput}
               onChange={e => setSearchInput(e.target.value)}
               placeholder="Search products by name or code..."
-              className="input-field pl-10"
+              className="input-field pl-10 w-full"
             />
           </div>
-          <button type="submit" className="btn-primary px-6 py-3 text-sm rounded-xl">Search</button>
-          {filters.search && (
-            <button type="button" onClick={() => { setSearchInput(''); setFilter('search', ''); }}
-              className="px-4 py-3 border border-blush/60 bg-white rounded-xl hover:border-burgundy/30 transition-colors">
-              <X className="w-4 h-4 text-charcoal/40" />
-            </button>
-          )}
+          <div className="flex gap-2">
+            <button type="submit" className="btn-primary flex-1 sm:flex-initial px-6 py-3 text-sm rounded-xl">Search</button>
+            {filters.search && (
+              <button type="button" onClick={() => { setSearchInput(''); setFilter('search', ''); }}
+                className="px-4 py-3 border border-blush/60 bg-white rounded-xl hover:border-burgundy/30 transition-colors">
+                <X className="w-4 h-4 text-charcoal/40" />
+              </button>
+            )}
+          </div>
         </form>
 
         {/* Filters panel */}
@@ -148,7 +150,7 @@ export default function ProductsPage() {
 
         {/* Products grid */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
             {[...Array(8)].map((_, i) => (
               <div key={i} className="animate-pulse">
                 <div className="bg-blush/20 aspect-[3/4] rounded-2xl mb-3" />
@@ -165,7 +167,7 @@ export default function ProductsPage() {
             <button onClick={clearFilters} className="btn-outline text-sm">Clear filters</button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
             {products.map(p => <ProductCard key={p._id} product={p} />)}
           </div>
         )}

@@ -56,7 +56,7 @@ export default function HomePage() {
   const activeContactPhone = settings.whatsapp_active_number === 'secondary' ? '+91 99241 60798' : '+91 82009 00200';
 
   return (
-    <div className="page-transition min-h-screen bg-cream selection:bg-rose/20 selection:text-burgundy text-charcoal">
+    <div className="page-transition min-h-screen bg-cream selection:bg-rose/20 selection:text-burgundy text-charcoal pb-20 md:pb-0">
       <Navbar />
 
       {/* Hero Section */}
@@ -75,25 +75,25 @@ export default function HomePage() {
                 ✦ WHERE COMFORT MEETS STYLE ✦
               </p>
               
-              <h1 className="font-display text-5xl sm:text-6xl md:text-7xl text-charcoal leading-[1.08] flex flex-col">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-7xl text-charcoal leading-[1.08] flex flex-col break-words">
                 <span className="font-light animate-fade-in-up delay-100">Premium</span>
                 <span className="font-bold animate-fade-in-up delay-300">Lingerie &</span>
                 <span className="italic text-burgundy animate-fade-in-up delay-500">Nightwear</span>
               </h1>
 
-              <p className="text-charcoal/75 text-base md:text-lg leading-relaxed max-w-xl animate-fade-in-up delay-700 font-body">
+              <p className="text-charcoal/75 text-sm md:text-lg leading-relaxed max-w-xl animate-fade-in-up delay-700 font-body">
                 {settings.hero_subtitle || "Handpicked styles for every woman — from everyday comfort to special occasions. Shop our curated collection from Vasna, Ahmedabad."}
               </p>
 
-              <div className="flex flex-wrap gap-4 pt-2 animate-fade-in-up delay-900">
-                <Link to="/products" className="btn-primary text-sm uppercase tracking-wider font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+              <div className="flex flex-col sm:flex-row gap-4 pt-2 animate-fade-in-up delay-900 w-full sm:w-auto">
+                <Link to="/products" className="btn-primary text-center text-sm uppercase tracking-wider font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto">
                   Shop Collection
                 </Link>
                 <a 
                   href={whatsappLink()} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="btn-outline text-sm uppercase tracking-wider font-semibold rounded-full hover:bg-burgundy hover:text-white transition-all duration-300"
+                  className="btn-outline text-center text-sm uppercase tracking-wider font-semibold rounded-full hover:bg-burgundy hover:text-white transition-all duration-300 w-full sm:w-auto"
                 >
                   Chat on WhatsApp
                 </a>
@@ -121,27 +121,27 @@ export default function HomePage() {
 
                 {/* Gold Crescent Arcs */}
                 <div 
-                  className="w-24 h-24 sm:w-28 sm:h-28 border border-gold/40 rounded-full border-t-transparent border-l-transparent absolute -top-8 -left-8 z-0 animate-spin-slow"
+                  className="hidden md:block w-24 h-24 sm:w-28 sm:h-28 border border-gold/40 rounded-full border-t-transparent border-l-transparent absolute -top-8 -left-8 z-0 animate-spin-slow"
                 />
                 <div 
-                  className="w-32 h-32 sm:w-36 sm:h-36 border border-gold/30 rounded-full border-b-transparent border-r-transparent absolute -bottom-10 -right-10 z-0 animate-spin-slow"
+                  className="hidden md:block w-32 h-32 sm:w-36 sm:h-36 border border-gold/30 rounded-full border-b-transparent border-r-transparent absolute -bottom-10 -right-10 z-0 animate-spin-slow"
                 />
 
                 {/* Floating Circles */}
                 <div 
-                  className="bg-rose/25 w-10 h-10 sm:w-12 sm:h-12 rounded-full absolute -top-6 right-10 z-0 animate-float"
+                  className="hidden md:block bg-rose/25 w-10 h-10 sm:w-12 sm:h-12 rounded-full absolute -top-6 right-10 z-0 animate-float"
                   style={{ animationDelay: '0.2s', animationDuration: '3.5s' }}
                 />
                 <div 
-                  className="bg-blush/40 w-14 h-14 sm:w-16 sm:h-16 rounded-full absolute bottom-10 -left-6 z-0 animate-float"
+                  className="hidden md:block bg-blush/40 w-14 h-14 sm:w-16 sm:h-16 rounded-full absolute bottom-10 -left-6 z-0 animate-float"
                   style={{ animationDelay: '0.8s', animationDuration: '4.8s' }}
                 />
                 <div 
-                  className="bg-burgundy/10 w-8 h-8 rounded-full absolute top-1/2 -right-4 z-0 animate-float"
+                  className="hidden md:block bg-burgundy/10 w-8 h-8 rounded-full absolute top-1/2 -right-4 z-0 animate-float"
                   style={{ animationDelay: '1.5s', animationDuration: '3s' }}
                 />
                 <div 
-                  className="bg-rose/15 w-9 h-9 sm:w-10 sm:h-10 rounded-full absolute -bottom-6 left-12 z-0 animate-float"
+                  className="hidden md:block bg-rose/15 w-9 h-9 sm:w-10 sm:h-10 rounded-full absolute -bottom-6 left-12 z-0 animate-float"
                   style={{ animationDelay: '0.4s', animationDuration: '4.2s' }}
                 />
 
@@ -212,17 +212,17 @@ export default function HomePage() {
               <p className="section-sub">Everything she needs, all in one place</p>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
               {categories.map(cat => (
                 <Link 
                   key={cat._id} 
                   to={`/products?category=${cat._id}`}
-                  className="group relative overflow-hidden bg-white border border-blush/40 rounded-2xl p-8 text-center hover:border-burgundy/50 hover:shadow-xl hover:shadow-burgundy/5 hover:scale-105 transition-all duration-300"
+                  className="group relative overflow-hidden bg-white border border-blush/40 rounded-2xl p-6 sm:p-8 text-center hover:border-burgundy/50 hover:shadow-xl hover:shadow-burgundy/5 hover:scale-105 transition-all duration-300"
                 >
-                  <div className="text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-4xl sm:text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
                     {CATEGORY_ICONS[cat.name] || '🛍️'}
                   </div>
-                  <h3 className="font-semibold text-charcoal group-hover:text-burgundy transition-colors text-sm font-display tracking-wider">
+                  <h3 className="font-semibold text-charcoal group-hover:text-burgundy transition-colors text-xs sm:text-sm font-display tracking-wider text-center break-words">
                     {cat.name}
                   </h3>
                   <div className="absolute bottom-0 inset-x-0 h-1 bg-burgundy transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
@@ -248,7 +248,7 @@ export default function HomePage() {
               <p className="section-sub">Our most-loved picks, handpicked for you</p>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
               {featured.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
             <div className="text-center mt-12">
@@ -270,7 +270,7 @@ export default function HomePage() {
               <p className="section-sub">Fresh styles just dropped</p>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
               {newArrivals.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
             <div className="text-center mt-12">
@@ -288,10 +288,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left: Info Card */}
-            <div className="lg:col-span-5 bg-white border border-blush/30 rounded-3xl p-8 shadow-xl shadow-rose/5 space-y-6">
+            <div className="lg:col-span-5 bg-white border border-blush/30 rounded-3xl p-6 sm:p-8 shadow-xl shadow-rose/5 space-y-6">
               <div>
                 <span className="text-burgundy font-semibold text-xs tracking-[0.2em] uppercase block mb-1">Store Location</span>
-                <h3 className="font-display text-2xl text-charcoal font-bold tracking-wide">Visit Our Boutique</h3>
+                <h3 className="font-display text-xl sm:text-2xl text-charcoal font-bold tracking-wide">Visit Our Boutique</h3>
                 <div className="w-12 h-0.5 bg-gold mt-2" />
               </div>
               
@@ -302,7 +302,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h4 className="font-display font-semibold text-charcoal text-sm">Store Address</h4>
-                    <p className="text-xs md:text-sm text-gray-500 mt-1 leading-relaxed">
+                    <p className="text-xs md:text-sm text-gray-500 mt-1 leading-relaxed break-words">
                       Shop No. 20, Rajyash Reanand, B/H G.B. Shah College, Opp. Torrent Power Substation, Vasna, Ahmedabad-07
                     </p>
                   </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
                   href={whatsappLink()} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="btn-primary text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2"
+                  className="btn-primary text-xs uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
                   Send Inquiry on WhatsApp
                 </a>
@@ -347,7 +347,7 @@ export default function HomePage() {
             </div>
 
             {/* Right: Embedded Google Map */}
-            <div className="lg:col-span-7 w-full h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="lg:col-span-7 w-full h-[250px] md:h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <iframe 
                 title="MaamSaab Vasna Ahmedabad Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.6!2d72.5588!3d23.0009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAwJzAzLjIiTiA3MsKwMzMnMzEuNyJF!5e0!3m2!1sen!2sin!4v1" 
@@ -368,8 +368,8 @@ export default function HomePage() {
       <RevealSection className="py-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="border-l-4 border-burgundy pl-6 md:pl-8 space-y-4">
-            <h2 className="font-display text-3xl text-charcoal tracking-wide">About Ma'am Saab</h2>
-            <p className="text-gray-600 text-sm md:text-base leading-relaxed font-body italic">
+            <h2 className="font-display text-2xl sm:text-3xl text-charcoal tracking-wide">About Ma'am Saab</h2>
+            <p className="text-gray-600 text-sm md:text-base leading-relaxed font-body italic break-words">
               {settings.about_text || "Ma'am Saab is your trusted destination for premium women's clothing, lingerie, nightwear, and comfort essentials. We believe every woman deserves to feel beautiful and comfortable."}
             </p>
           </div>

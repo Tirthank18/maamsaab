@@ -49,7 +49,7 @@ export default function ProductDetailPage() {
   const images = product.images || [];
 
   return (
-    <div className="page-transition min-h-screen bg-cream text-charcoal selection:bg-rose/20 selection:text-burgundy">
+    <div className="page-transition min-h-screen bg-cream text-charcoal selection:bg-rose/20 selection:text-burgundy pb-24 md:pb-0">
       <Navbar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -179,6 +179,18 @@ export default function ProductDetailPage() {
 
       <Footer />
       <WhatsAppFloat />
+
+      {/* Mobile Sticky WhatsApp CTA Bar */}
+      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100 md:hidden z-40 shadow-lg">
+        <a 
+          href={whatsappLink(product.name)} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white rounded-2xl py-4 font-semibold shadow-md transition-colors"
+        >
+          💬 Inquire on WhatsApp
+        </a>
+      </div>
     </div>
   );
 }

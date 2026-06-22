@@ -9,18 +9,18 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#3D1520] text-cream border-t border-burgundy/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 md:py-16">
+        <div className="flex flex-col md:grid md:grid-cols-3 gap-12 text-center md:text-left items-center md:items-start">
           
           {/* Column 1: Brand, Tagline, WhatsApp CTA */}
-          <div className="space-y-4">
+          <div className="flex flex-col items-center md:items-start space-y-4">
             <div className="flex items-center gap-2">
               <Logo className="w-8 h-8 text-gold" />
               <span className="font-logo text-3xl text-gold pt-2 select-none">
                 MaamSaab
               </span>
             </div>
-            <p className="text-xs md:text-sm text-cream/70 font-body leading-relaxed max-w-xs italic">
+            <p className="text-xs md:text-sm text-cream/70 font-body leading-relaxed max-w-xs italic text-center md:text-left">
               "{settings.tagline || 'Where Comfort Meets Style'}"
             </p>
             <a
@@ -35,9 +35,9 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-gold font-display font-semibold text-base tracking-wide border-b border-rose/30 pb-2">Quick Links</h4>
-            <ul className="grid grid-cols-2 gap-2 text-xs md:text-sm font-body text-cream/80">
+          <div className="space-y-4 w-full max-w-xs md:max-w-none">
+            <h4 className="text-gold font-display font-semibold text-base tracking-wide border-b border-rose/30 pb-2 text-center md:text-left">Quick Links</h4>
+            <ul className="grid grid-cols-2 gap-2 text-xs md:text-sm font-body text-cream/80 text-center md:text-left">
               {[
                 ['Home', '/'],
                 ['Shop All', '/products'],
@@ -55,9 +55,9 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Address & Hours */}
-          <div className="space-y-4">
-            <h4 className="text-gold font-display font-semibold text-base tracking-wide border-b border-rose/30 pb-2">Our Boutique</h4>
-            <div className="space-y-3 text-xs md:text-sm font-body text-cream/80 leading-relaxed">
+          <div className="space-y-4 w-full max-w-xs md:max-w-none">
+            <h4 className="text-gold font-display font-semibold text-base tracking-wide border-b border-rose/30 pb-2 text-center md:text-left">Our Boutique</h4>
+            <div className="space-y-3 text-xs md:text-sm font-body text-cream/80 leading-relaxed text-center md:text-left">
               <p>
                 <span className="font-semibold text-gold block mb-0.5">Address:</span>
                 Shop No. 20, Rajyash Reanand, B/H G.B. Shah College, Opp. Torrent Power Substation, Vasna, Ahmedabad-07

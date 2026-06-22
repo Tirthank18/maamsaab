@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SettingsProvider } from './context/SettingsContext';
 
@@ -18,6 +18,14 @@ import AdminBrands from './pages/admin/AdminBrands';
 import AdminSettings from './pages/admin/AdminSettings';
 import AdminLayout from './components/admin/AdminLayout';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
+
 const ProtectedRoute = ({ children }) => {
   const { admin, loading } = useAuth();
   if (loading) return (
@@ -32,6 +40,7 @@ export default function App() {
   return (
     <AuthProvider>
       <SettingsProvider>
+        <ScrollToTop />
         <Routes>
           {/* Public */}
           <Route path="/" element={<HomePage />} />

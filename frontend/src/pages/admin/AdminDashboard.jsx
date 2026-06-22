@@ -57,7 +57,7 @@ export default function AdminDashboard() {
 
   if (loading) return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[1,2,3].map(i => <div key={i} className="bg-white rounded-2xl p-6 h-28 animate-pulse bg-gray-100" />)}
       </div>
     </div>
@@ -77,7 +77,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {statCards.map(({ label, value, icon: Icon, color, link }) => (
           <Link key={label} to={link} className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all group">
             <div className="flex items-center justify-between mb-4">
