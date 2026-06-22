@@ -49,10 +49,10 @@ export default function ProductDetailPage() {
   const images = product.images || [];
 
   return (
-    <div className="page-transition min-h-screen bg-cream text-charcoal selection:bg-rose/20 selection:text-burgundy pb-24 md:pb-0">
+    <div className="page-transition min-h-screen flex flex-col bg-cream text-charcoal selection:bg-rose/20 selection:text-burgundy">
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 md:pb-24">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-charcoal/40 mb-8">
           <Link to="/" className="hover:text-burgundy transition-colors">Home</Link>
@@ -108,30 +108,40 @@ export default function ProductDetailPage() {
             )}
           </div>
 
-          {/* Info */}
-          <div>
-            {product.brand && (
-              <p className="text-rose font-semibold text-xs uppercase tracking-widest mb-1.5">{product.brand.name}</p>
-            )}
-            <h1 className="font-display text-3xl text-charcoal mb-2 leading-tight">{product.name}</h1>
-            {product.code && <p className="text-xs text-charcoal/40 mb-4">Code: {product.code}</p>}
-            {product.price && (
-              <p className="text-2xl font-bold text-gold mb-5">₹{product.price.toLocaleString()}</p>
-            )}
+          {/* Details */}
+          <div className="space-y-6">
+            <div>
+              {product.brand && (
+                <span className="text-rose text-xs font-semibold uppercase tracking-widest block mb-1">
+                  {product.brand.name}
+                </span>
+              )}
+              <h1 className="font-display text-2xl md:text-3xl text-charcoal font-bold tracking-wide break-words">{product.name}</h1>
+              {product.category && (
+                <span className="text-charcoal/50 text-xs mt-1 block font-body">{product.category.name}</span>
+              )}
+              {product.price && (
+                <div className="flex items-baseline gap-2 mt-4">
+                  <span className="text-burgundy font-bold text-2xl">₹{product.price.toLocaleString()}</span>
+                  <span className="text-gray-400 text-xs font-body">inclusive of all taxes</span>
+                </div>
+              )}
+            </div>
 
             {product.description && (
-              <div className="bg-white border border-blush/20 rounded-2xl p-5 mb-6">
-                <p className="text-charcoal/70 text-sm leading-relaxed">{product.description}</p>
+              <div className="border-t border-blush/30 pt-6">
+                <h3 className="font-display font-semibold text-charcoal text-sm mb-2">Product Details</h3>
+                <p className="text-charcoal/70 text-sm leading-relaxed font-body whitespace-pre-line break-words">{product.description}</p>
               </div>
             )}
 
             {/* Sizes */}
             {product.sizes?.length > 0 && (
-              <div className="mb-6">
-                <p className="text-xs font-semibold text-charcoal/50 uppercase tracking-wide mb-2.5">Available Sizes</p>
+              <div className="border-t border-blush/30 pt-6">
+                <h3 className="font-display font-semibold text-charcoal text-sm mb-3">Select Size</h3>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map(s => (
-                    <span key={s} className="border border-blush/40 text-charcoal/80 text-sm px-3.5 py-1.5 rounded-lg bg-white shadow-sm font-medium">
+                    <span key={s} className="border border-blush text-rose px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream/30 hover:border-burgundy transition-colors select-none">
                       {s}
                     </span>
                   ))}
@@ -141,11 +151,11 @@ export default function ProductDetailPage() {
 
             {/* Colors */}
             {product.colors?.length > 0 && (
-              <div className="mb-8">
-                <p className="text-xs font-semibold text-charcoal/50 uppercase tracking-wide mb-2.5">Available Colors</p>
+              <div className="border-t border-blush/30 pt-6">
+                <h3 className="font-display font-semibold text-charcoal text-sm mb-3">Available Colors</h3>
                 <div className="flex flex-wrap gap-2">
                   {product.colors.map(c => (
-                    <span key={c} className="bg-white border border-blush/40 text-charcoal/80 text-sm px-3.5 py-1.5 rounded-lg shadow-sm">
+                    <span key={c} className="border border-blush text-rose px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream/30 hover:border-burgundy transition-colors select-none">
                       {c}
                     </span>
                   ))}
@@ -154,14 +164,16 @@ export default function ProductDetailPage() {
             )}
 
             {/* WhatsApp CTA */}
-            <a href={whatsappLink(product.name)} target="_blank" rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 w-full bg-green-500 hover:bg-green-600 text-white rounded-2xl py-4 text-base font-semibold transition-all duration-300 shadow-sm hover:shadow-md mb-3">
-              <MessageCircle className="w-5 h-5" />
-              Inquire on WhatsApp
-            </a>
-            <p className="text-center text-xs text-charcoal/40">
-              Send us a message and we'll get back to you with pricing & availability.
-            </p>
+            <div className="pt-4 border-t border-blush/30">
+              <a href={whatsappLink(product.name)} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 w-full bg-green-500 hover:bg-green-600 text-white rounded-full py-4 text-base font-semibold transition-all duration-300 shadow-sm hover:shadow-md mb-3">
+                <MessageCircle className="w-5 h-5" />
+                Inquire on WhatsApp
+              </a>
+              <p className="text-center text-xs text-charcoal/40">
+                Send us a message and we'll get back to you with pricing & availability.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -170,7 +182,7 @@ export default function ProductDetailPage() {
           <div className="mt-20">
             <h2 className="section-heading text-left mb-2 text-2xl md:text-3xl">You Might Also Like</h2>
             <p className="text-charcoal/50 text-sm font-body italic mb-8">From the same collection</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
               {related.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
           </div>

@@ -10,7 +10,7 @@ export default function WhatsAppFloat() {
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 w-12 h-12 sm:w-auto sm:h-auto px-0 sm:px-5 py-0 sm:py-3 group animate-pulse-glow"
+      className="fixed bottom-6 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 w-12 h-12 sm:w-auto sm:h-auto px-0 sm:px-5 py-0 sm:py-3 group animate-pulse-glow"
       aria-label={`Chat with Ma'amSaab (${activeName}) on WhatsApp`}
     >
       <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">

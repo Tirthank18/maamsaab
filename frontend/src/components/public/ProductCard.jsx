@@ -50,6 +50,7 @@ export default function ProductCard({ product }) {
         </div>
       </div>
 
+
       {/* Info Section */}
       <div className="p-3 md:p-4">
         {product.brand && (
@@ -57,7 +58,7 @@ export default function ProductCard({ product }) {
         )}
         
         <Link to={`/products/${product.slug}`}>
-          <h3 className="font-medium text-charcoal hover:text-burgundy transition-colors line-clamp-2 mb-1.5 text-sm leading-snug font-display break-words">
+          <h3 className="font-medium text-charcoal hover:text-burgundy transition-colors line-clamp-2 mb-1.5 text-xs sm:text-sm leading-snug font-display break-words">
             {product.name}
           </h3>
         </Link>
@@ -87,10 +88,9 @@ export default function ProductCard({ product }) {
             href={whatsappLink(product.name)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full bg-burgundy text-white rounded-full py-2 text-xs font-semibold shadow-sm"
+            className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full py-2.5 text-xs font-semibold shadow-sm transition-colors duration-300"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
-            Inquire on WhatsApp
+            💬 Inquire on WhatsApp
           </a>
         </div>
       </div>

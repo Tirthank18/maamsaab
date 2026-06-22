@@ -56,12 +56,12 @@ export default function HomePage() {
   const activeContactPhone = settings.whatsapp_active_number === 'secondary' ? '+91 99241 60798' : '+91 82009 00200';
 
   return (
-    <div className="page-transition min-h-screen bg-cream selection:bg-rose/20 selection:text-burgundy text-charcoal pb-20 md:pb-0">
+    <div className="page-transition min-h-screen flex flex-col bg-cream selection:bg-rose/20 selection:text-burgundy text-charcoal">
       <Navbar />
 
       {/* Hero Section */}
       <section 
-        className="relative overflow-hidden min-h-screen lg:h-screen flex items-center pt-24 lg:pt-16 bg-[#FDF6F0]"
+        className="relative overflow-hidden min-h-[auto] md:min-h-screen md:h-screen flex items-center pt-28 pb-12 md:py-16 bg-[#FDF6F0]"
         style={{ 
           background: 'radial-gradient(ellipse at 80% 50%, #F2D9DF 0%, transparent 60%), radial-gradient(ellipse at 20% 50%, rgba(123,45,62,0.06) 0%, transparent 50%), #FDF6F0' 
         }}
@@ -85,6 +85,16 @@ export default function HomePage() {
                 {settings.hero_subtitle || "Handpicked styles for every woman — from everyday comfort to special occasions. Shop our curated collection from Vasna, Ahmedabad."}
               </p>
 
+              {/* Soft decorative blush banner */}
+              <div className="flex items-center gap-3 bg-blush/20 border border-blush/35 rounded-xl p-3 max-w-md animate-fade-in-up delay-800">
+                <span className="bg-rose text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-sm">
+                  New
+                </span>
+                <span className="text-xs md:text-sm text-burgundy font-medium tracking-wide">
+                  New Collection Available
+                </span>
+              </div>
+
               <div className="flex flex-col sm:flex-row gap-4 pt-2 animate-fade-in-up delay-900 w-full sm:w-auto">
                 <Link to="/products" className="btn-primary text-center text-sm uppercase tracking-wider font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto">
                   Shop Collection
@@ -93,21 +103,21 @@ export default function HomePage() {
                   href={whatsappLink()} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="btn-outline text-center text-sm uppercase tracking-wider font-semibold rounded-full hover:bg-burgundy hover:text-white transition-all duration-300 w-full sm:w-auto"
+                  className="btn-outline text-center text-xs sm:text-sm uppercase tracking-wider font-semibold rounded-full hover:bg-burgundy hover:text-white transition-all duration-300 w-auto self-center sm:self-auto px-6 py-2 sm:py-3"
                 >
                   Chat on WhatsApp
                 </a>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 pt-6 border-t border-burgundy/10 text-xs font-semibold text-charcoal/60 uppercase tracking-widest animate-fade-in-up delay-1100">
-                <span className="flex items-center gap-1.5">✦ 500+ Styles</span>
-                <span className="flex items-center gap-1.5">✦ Premium Quality</span>
-                <span className="flex items-center gap-1.5">✦ WhatsApp Orders</span>
+              <div className="flex flex-row items-center justify-between sm:justify-start gap-2 sm:gap-6 pt-4 border-t border-burgundy/10 text-[10px] sm:text-xs font-semibold text-charcoal/60 uppercase tracking-wider animate-fade-in-up delay-1100 w-full whitespace-nowrap overflow-x-auto scrollbar-none">
+                <span className="flex items-center gap-1">✦ 500+ Styles</span>
+                <span className="flex items-center gap-1">✦ Premium Quality</span>
+                <span className="flex items-center gap-1">✦ WhatsApp Orders</span>
               </div>
             </div>
 
             {/* Right Column: Decorative Visual Collage */}
-            <div className="lg:col-span-5 w-full flex justify-center items-center relative py-12 lg:py-0">
+            <div className="hidden md:flex lg:col-span-5 w-full justify-center items-center relative py-12 lg:py-0">
               <div className="relative w-full max-w-[340px] sm:max-w-[420px] aspect-[4/5] flex items-center justify-center">
                 
                 {/* Subtle Dotted Pattern */}
@@ -204,15 +214,15 @@ export default function HomePage() {
 
       {/* Shop by Category */}
       {categories.length > 0 && (
-        <RevealSection className="py-24 bg-cream">
+        <RevealSection className="py-12 md:py-24 bg-cream">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <h2 className="section-heading">Shop by Category</h2>
               <div className="w-16 h-[1px] bg-gold mx-auto mt-4 mb-3" />
               <p className="section-sub">Everything she needs, all in one place</p>
             </div>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
               {categories.map(cat => (
                 <Link 
                   key={cat._id} 
@@ -240,15 +250,15 @@ export default function HomePage() {
 
       {/* Featured Collection */}
       {featured.length > 0 && (
-        <RevealSection className="py-24 bg-white">
+        <RevealSection className="py-12 md:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <h2 className="section-heading">Featured Collection</h2>
               <div className="w-16 h-[1px] bg-gold mx-auto mt-4 mb-3" />
               <p className="section-sub">Our most-loved picks, handpicked for you</p>
             </div>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
               {featured.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
             <div className="text-center mt-12">
@@ -262,15 +272,15 @@ export default function HomePage() {
 
       {/* New Arrivals */}
       {newArrivals.length > 0 && (
-        <RevealSection className="py-24 bg-blush/20">
+        <RevealSection className="py-12 md:py-24 bg-blush/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <h2 className="section-heading">New Arrivals</h2>
               <div className="w-16 h-[1px] bg-gold mx-auto mt-4 mb-3" />
               <p className="section-sub">Fresh styles just dropped</p>
             </div>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
               {newArrivals.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
             <div className="text-center mt-12">
@@ -283,7 +293,7 @@ export default function HomePage() {
       )}
 
       {/* Visit Our Store */}
-      <RevealSection className="py-24 bg-blush/30">
+      <RevealSection className="py-12 md:py-24 bg-blush/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -350,7 +360,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 w-full h-[250px] md:h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <iframe 
                 title="MaamSaab Vasna Ahmedabad Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.6!2d72.5588!3d23.0009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAwJzAzLjIiTiA3MsKwMzMnMzEuNyJF!5e0!3m2!1sen!2sin!4v1" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.483918073539!2d72.5487673752538!3d23.00693527918349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85c2c77609fb%3A0xc48c4847e034e32e!2sRajyash%20Reanand!5e0!3m2!1sen!2sin!4v1719074744926!5m2!1sen!2sin" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
@@ -365,7 +375,7 @@ export default function HomePage() {
       </RevealSection>
 
       {/* About Section */}
-      <RevealSection className="py-24 bg-white">
+      <RevealSection className="py-12 md:py-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="border-l-4 border-burgundy pl-6 md:pl-8 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl text-charcoal tracking-wide">About Ma'am Saab</h2>
